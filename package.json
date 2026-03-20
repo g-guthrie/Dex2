@@ -1,0 +1,27 @@
+{
+  "name": "tennis",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"pnpm dev:web\" \"pnpm dev:worker\"",
+    "dev:web": "vite",
+    "dev:worker": "wrangler dev --local --port 8790",
+    "build": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json && vite build",
+    "preview": "concurrently -k \"pnpm preview:web\" \"pnpm dev:worker\"",
+    "preview:web": "vite preview --host 0.0.0.0 --port 4173",
+    "db:migrate:local": "wrangler d1 migrations apply tennis_local --local"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260310.0",
+    "@types/three": "^0.183.0",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.1",
+    "wrangler": "3.114.17"
+  },
+  "packageManager": "pnpm@10.30.0+sha512.2b5753de015d480eeb88f5b5b61e0051f05b4301808a82ec8b840c9d2adf7748eb352c83f5c1593ca703ff1017295bc3fdd3119abb9686efc96b9fcb18200937",
+  "dependencies": {
+    "three": "^0.183.2"
+  }
+}
